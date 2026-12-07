@@ -1,6 +1,8 @@
 
 # Manual additions
 
+/assembler/testdata/private/
+
 /.idea/*
 resource.syso
 pkged.go

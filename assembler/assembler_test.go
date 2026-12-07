@@ -12,14 +12,21 @@ import (
 	"github.com/raceresult/go-tmcl/v3/assembler"
 )
 
-// TestAssembleMatchesTMCLIDE compiles every .tmc file in testdata/ that has a
-// corresponding .bin file and verifies that the binary output is byte-for-byte
-// identical to the TMCL-IDE reference binary.
+// TestAssembleMatchesTMCLIDE compiles every .tmc file in testdata/ and
+// testdata/private/ that has a corresponding .bin file and verifies that the binary
+// output is byte-for-byte identical to the TMCL-IDE reference binary.
 func TestAssembleMatchesTMCLIDE(t *testing.T) {
 	tmcFiles, err := filepath.Glob("testdata/*.tmc")
 	if err != nil {
 		t.Fatalf("glob testdata/*.tmc: %v", err)
 	}
+
+	privateFiles, err := filepath.Glob("testdata/private/*.tmc")
+	if err != nil {
+		t.Fatalf("glob testdata/private/*.tmc: %v", err)
+	}
+
+	tmcFiles = append(tmcFiles, privateFiles...)
 
 	tested := 0
 	for _, tmcPath := range tmcFiles {

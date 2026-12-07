@@ -16,7 +16,7 @@ Trinamic Motion Control Language) serial protocol.
 
 | Package                    | Description                                                                         |
 |----------------------------|-------------------------------------------------------------------------------------|
-| [`tmcl`](./tmcl)           | Core client — send commands, read/write axis & global parameters, download programs |
+| [`tmcl`](./tmcl)           | Core client — send commands, read/write axis & global parameters, download programs, flash firmware |
 | [`assembler`](./assembler) | TMCL assembler — compile `.tmc` source files into binary programs                   |
 
 ---

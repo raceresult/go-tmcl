@@ -1,0 +1,52 @@
+; csub-depth9.tmc — hardware probe: 9 levels of CSUB nesting (one beyond the limit).
+;
+; Strategy: same as csub-depth8.tmc but with one extra level.  If the firmware
+; silently skips the 9th CSUB the sentinel will remain 0.  If it still runs the
+; sentinel will be 255.  Any other value (or a hang / crash) is also informative.
+;
+; NOTE: this program intentionally exceeds the documented firmware limit of 8.
+; Compile it with CheckCallDepth: false.
+;
+; Call chain: main → sub1 → sub2 → … → sub8 → sub9
+; That is 9 nested CSUB calls.
+
+SGP 0, 2, 0     ; clear the sentinel
+CSUB sub1
+STOP
+
+sub1:
+CSUB sub2
+RSUB
+
+sub2:
+CSUB sub3
+RSUB
+
+sub3:
+CSUB sub4
+RSUB
+
+sub4:
+CSUB sub5
+RSUB
+
+sub5:
+CSUB sub6
+RSUB
+
+sub6:
+CSUB sub7
+RSUB
+
+sub7:
+CSUB sub8
+RSUB
+
+sub8:
+CSUB sub9
+RSUB
+
+sub9:
+SGP 0, 2, 255   ; sentinel: we reached depth 9
+RSUB
+

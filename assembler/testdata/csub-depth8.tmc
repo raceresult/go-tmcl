@@ -1,0 +1,45 @@
+; csub-depth8.tmc — hardware probe: 8 levels of CSUB nesting (at the firmware limit).
+;
+; Strategy: the innermost subroutine (sub8) writes a sentinel value (255) to
+; global user parameter 0 in bank 2 via SGP.  After the program stops the host
+; reads GGP 0,2 and checks that it equals 255.
+;
+; Call chain: main → sub1 → sub2 → sub3 → sub4 → sub5 → sub6 → sub7 → sub8
+; That is exactly 8 nested CSUB calls — the documented firmware maximum.
+
+SGP 0, 2, 0     ; clear the sentinel so a stale value cannot fool us
+CSUB sub1
+STOP
+
+sub1:
+CSUB sub2
+RSUB
+
+sub2:
+CSUB sub3
+RSUB
+
+sub3:
+CSUB sub4
+RSUB
+
+sub4:
+CSUB sub5
+RSUB
+
+sub5:
+CSUB sub6
+RSUB
+
+sub6:
+CSUB sub7
+RSUB
+
+sub7:
+CSUB sub8
+RSUB
+
+sub8:
+SGP 0, 2, 255   ; sentinel: we reached depth 8
+RSUB
+
